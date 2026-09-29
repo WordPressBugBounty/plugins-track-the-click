@@ -71,6 +71,7 @@
 				data.append("location", window.location);
 				data.append("anchor", getAnchor(closestA));
 				data.append("target", closestA.href);
+				data.append("_wpnonce", ajax_var.nonce);
 				var url = getHomeURL() + '/wp-json/track-the-click/v3/click/' + window.cachebreak++;
 				navigator.sendBeacon(url, data);
 			}

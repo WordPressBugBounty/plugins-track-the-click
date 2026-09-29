@@ -88,7 +88,7 @@ class Track_The_Click {
 		if ( defined( 'TRACK_THE_CLICK_VERSION' ) ) {
 			$this->version = TRACK_THE_CLICK_VERSION;
 		} else {
-			$this->version = '0.4.0';
+			$this->version = '0.4.1';
 		}
 		$this->plugin_name = 'track-the-click';
 		$this->basefile = $basefile;

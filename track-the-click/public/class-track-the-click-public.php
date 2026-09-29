@@ -178,7 +178,13 @@ class Track_The_Click_Public {
 
 		register_rest_route( 'track-the-click/v3', '/click/(?P<cachebreak>\d+)', array(
 			'methods' => ['POST'],
-			'permission_callback' => '__return_true',
+			'permission_callback' =>  function () {
+				if ( check_ajax_referer('wp_rest', false, false) === False ) {
+					return new WP_Error( 403, 'Sorry, your nonce did not verify.' );
+				} else {
+					return true;
+				}
+			},
 			'callback' => array($this, 'track_click_v2')
 		) );
 
