@@ -143,36 +143,41 @@ class Track_The_Click_Public {
 	 *
 	 * @since    0.2.0
 	 */
- public function track_click_v2( $data ) {
+	public function track_click_v2( $data ) {
 
-	 global $wpdb;
-	 $link_table_name = $wpdb->prefix . 'track_the_click_link';
-	 $click_table_name = $wpdb->prefix . 'track_the_click_hit';
-	 if ( $data['postID'] != 0 ) {
-		 // We're in a single post
-		 $link_id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $link_table_name WHERE post_id = %d AND url = %s", $data['postID'], $data['target']));
-	 } else {
-		 // We're on some page that isn't a single post
-		 $link_id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $link_table_name WHERE post_id = 0 AND page_url = %s AND url = %s", $data['location'], $data['target']));
-	 }
-	 if ( $link_id === null ) {
-		 $wpdb->insert(
-			 $link_table_name,
-			 array('post_id' => $data['postID'], 'url' => $data['target'], 'anchor' => $data['anchor'], 'page_url' => $data['location']),
-			 array('%d', '%s', '%s', '%s')
-		 );
-		 $link_id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $link_table_name WHERE post_id = %d AND url = %s", $data['postID'], $data['target']));
-		 if ($this->pro !== false) {
-			 $this->pro->new_link_group_add($link_id, $data['target']);
-		 }
-	 }
-	 $insert_result = $wpdb->insert(
-									$click_table_name,
-									array('link_id' => $link_id)
-								);
-   return "Tracked";
+		global $wpdb;
+		$link_table_name = $wpdb->prefix . 'track_the_click_link';
+		$click_table_name = $wpdb->prefix . 'track_the_click_hit';
 
- }
+		$target = esc_url_raw($data['target']);
+		$anchor = sanitize_text_field($data['anchor']);
+		$location = esc_url_raw($data['location']);
+
+		if ( $data['postID'] != 0 ) {
+			// We're in a single post
+			$link_id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $link_table_name WHERE post_id = %d AND url = %s", $data['postID'], $data['target']));
+		} else {
+			// We're on some page that isn't a single post
+			$link_id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $link_table_name WHERE post_id = 0 AND page_url = %s AND url = %s", $data['location'], $data['target']));
+		}
+		if ( $link_id === null ) {
+			$wpdb->insert(
+				$link_table_name,
+				array('post_id' => $data['postID'], 'url' => $target, 'anchor' => $anchor, 'page_url' => $location),
+				array('%d', '%s', '%s', '%s')
+			);
+			$link_id = $wpdb->get_var($wpdb->prepare("SELECT id FROM $link_table_name WHERE post_id = %d AND url = %s", $data['postID'], $target));
+			if ($this->pro !== false) {
+				$this->pro->new_link_group_add($link_id, $target);
+			}
+		}
+		$insert_result = $wpdb->insert(
+										$click_table_name,
+										array('link_id' => $link_id)
+									);
+		return "Tracked";
+
+	}
 
 	public function record_tracking_hit_v2() {
 

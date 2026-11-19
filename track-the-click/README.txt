@@ -2,7 +2,7 @@
 Contributors: danfoster, gastronomicslc
 Tags: referral, link, seo, track outbound link, click tracking, affiliate
 Tested up to: 7.1
-Stable tag: 0.4.1
+Stable tag: 0.4.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -78,6 +78,9 @@ The free version comes with two views.  Each view represents a different way to 
 1. Activate the plugin
 
 == Changelog ==
+
+= 0.4.2 =
+* Sanitize some inputs and outputs that were being trusted
 
 = 0.4.1 =
 * Add verification to the click REST route

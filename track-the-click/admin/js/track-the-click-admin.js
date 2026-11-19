@@ -108,7 +108,7 @@ function updateTable( data ) {
 	}
 	table += '<tr><td></td><td></td><td></td><td class="ttc-table" align="right">' + total + '</td></tr></table>';
 	if (total  > 0) {
-		jQuery( "#ttc-results-table" ).html(table);
+		jQuery( "#ttc-results-table" ).html(table).text();
 	} else {
 		jQuery( "#ttc-results-table" ).html("");
 	}
@@ -136,7 +136,7 @@ function updateDomainTable( data ) {
 	}
 	table += '<tr><td></td><td class="ttc-table" align="right">' + total + '</td></tr></table>';
 	if (total  > 0) {
-		jQuery( "#ttc-results-table" ).html(table);
+		jQuery( "#ttc-results-table" ).html(table).text();
 	} else {
 		jQuery( "#ttc-results-table" ).html("");
 	}
@@ -160,7 +160,7 @@ function updateSingleLinkTable( data ) {
 		}
 	}
 	table += '</table>';
-	jQuery( "#ttc-results-table" ).html(table);
+	jQuery( "#ttc-results-table" ).html(table).text();
 }
 
 function updatePageTable( data ) {
@@ -185,7 +185,7 @@ function updatePageTable( data ) {
 	}
 	table += '<tr><td></td><td class="ttc-table" align="right">' + total + '</td></tr></table>';
 	if (total  > 0) {
-		jQuery( "#ttc-results-table" ).html(table);
+		jQuery( "#ttc-results-table" ).html(table).text();
 	} else {
 		jQuery( "#ttc-results-table" ).html("");
 	}

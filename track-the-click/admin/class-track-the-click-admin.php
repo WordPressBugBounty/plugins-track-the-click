@@ -1067,7 +1067,7 @@ class Track_The_Click_Admin {
 				foreach ($results as $result) {
 					array_push( $tablejson,
 										  array(
-												'domain' => $result->domain,
+												'domain' => esc_html($result->domain),
 												'hits' => $result->hits,
 											)
 					);
