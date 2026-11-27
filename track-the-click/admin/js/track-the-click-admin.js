@@ -37,6 +37,8 @@
 			 $( "#ttc-to" ).datepicker( "option", "minDate", getDate( $( "#ttc-from" ) ) );
 			 $( "#ttc-from" ).datepicker( "option", "maxDate", getDate( $( "#ttc-to" ) ) );
 
+			 // Double div to cope with the jQuery download builder double prefixing
+			 $( "#ui-datepicker-div" ).wrap( '<div class="ttc-jquery-ui"><div class="ttc-jquery-ui"></div></div>' );
 			 // var old_goToToday = $.datepicker._gotoToday;
 			 // $.datepicker._gotoToday = function(id) {
 			 //   old_goToToday.call(this,id)

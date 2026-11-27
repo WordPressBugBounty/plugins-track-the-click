@@ -15,7 +15,7 @@
  * @wordpress-plugin
  * Plugin Name:       Track The Click
  * Description:       Track how many clicks your links get.
- * Version:           0.4.2
+ * Version:           0.4.3
  * Author:            Track The Click
  * Author URI:        https://trackthe.click/
  * License:           GPL-2.0+
@@ -32,7 +32,7 @@ if ( ! defined( 'WPINC' ) ) {
 /**
  * Current plugin version.
  */
-define( 'TRACK_THE_CLICK_VERSION', '0.4.2' );
+define( 'TRACK_THE_CLICK_VERSION', '0.4.3' );
 
 /**
  * The code that runs during plugin activation.
