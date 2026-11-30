@@ -150,8 +150,7 @@ class Track_The_Click_Admin {
 	public function enqueue_styles() {
 
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/track-the-click-admin.css', array(), $this->version, 'all' );
-		wp_register_style( 'jquery-ui', plugin_dir_url( __FILE__ ) . 'css/jquery-ui.css' );
-		wp_enqueue_style( 'jquery-ui' );
+		wp_enqueue_style( 'ttc-jquery-ui-datepicker', plugin_dir_url( __FILE__ ) . 'css/jquery-ui.css', array(), $this->version, 'all' );
 
 	}
 
